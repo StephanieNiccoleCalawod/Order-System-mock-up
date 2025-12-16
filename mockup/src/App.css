@@ -1,0 +1,225 @@
+/* ===== Variables & Reset ===== */
+:root {
+  --primary: #2563eb;       /* Vibrant Blue */
+  --primary-hover: #1d4ed8;
+  --success-bg: #dcfce7;    /* Soft Green for Paid Badge */
+  --success-text: #166534;  /* Dark Green Text */
+  --bg-color: #f8fafc;      /* Light Gray Page Background */
+  --card-bg: #ffffff;
+  --text-main: #1e293b; 
+  --text-muted: #64748b;
+  --border-radius: 12px;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+  --transition: all 0.2s ease-in-out;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: flex-start;
+  padding-top: 40px;
+}
+
+/* ===== Navigation ===== */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 50px;
+  transition: var(--transition);
+}
+
+.nav a:hover {
+  color: var(--primary);
+  background-color: #eff6ff;
+}
+
+/* ===== Container ===== */
+.container {
+  width: 100%;
+  max-width: 500px; /* Kept tight for mobile-app feel */
+  padding: 0 20px 60px 20px;
+}
+
+/* ===== Cards ===== */
+.card {
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+  margin-bottom: 16px;
+  border-radius: var(--border-radius);
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== Rows & Typography ===== */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+h2 { margin-top: 0; margin-bottom: 20px; text-align: center; }
+h3 { margin: 0; font-size: 1.1rem; }
+p { margin: 0; }
+
+.price {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+/* ===== Form Elements (Inputs & Selects) ===== */
+select, input {
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  border: 1px solid var(--input-border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+select:focus, input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ===== NEW: Payment Details (Read-Only) ===== */
+.payment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.payment-badge {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.detail-value {
+  font-weight: 600;
+  text-align: right;
+  max-width: 65%;
+  color: var(--text-main);
+}
+
+/* ===== Status Stepper (Timeline) ===== */
+ul {
+  list-style: none;
+  padding: 0 0 0 10px;
+  margin: 20px 0 0 0;
+}
+
+li {
+  padding: 0 0 30px 24px;
+  border-left: 2px solid #e2e8f0;
+  position: relative;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+/* The Dot */
+li::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 2px solid #cbd5e1;
+  transition: var(--transition);
+}
+
+li:last-child { border-left-color: transparent; padding-bottom: 0; }
+
+/* Active State Logic */
+li.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+li.active::before {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px #dbeafe; /* Blue Glow */
+  transform: scale(1.2);
+}
+
+/* ===== Checkout Button ===== */
+.checkout-section {
+  margin-top: 24px;
+  width: 100%;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-end; /* Align subtotal to right */
+}
+
+button.checkout {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+button.checkout:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+button.checkout:active {
+  transform: translateY(0);
+}
